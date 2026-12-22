@@ -15,6 +15,7 @@ source:
     target_directory: src/mumble
     patches:
       - patches/0004-use-system-tracy.patch
+      - patches/0008-use-qt6-macos-platform-macro.patch
       - if: osx
         then: patches/0006-respect-macos-deployment-target.patch
       - if: win
@@ -73,7 +74,6 @@ outputs:
         - zlib >=1.2.11
         - poco >=1.12,<2
         - nlohmann_json >=3.11.3,<4
-        - utfcpp >=3.2.0,<4
       host:
         - if: linux
           then:
@@ -107,7 +107,6 @@ outputs:
         - zlib >=1.2.11
         - poco >=1.12,<2
         - nlohmann_json >=3.11.3,<4
-        - utfcpp >=3.2.0,<4
         - spscqueue >=1.1,<2
         - libsndfile >=1.0.28,<2
         - libopus >=1.3,<2
@@ -201,6 +200,7 @@ about:
   license_file:
     - src/mumble/LICENSE
     - src/mumble/3rdPartyLicenses
+    - src/mumble/3rdparty/utfcpp/LICENSE
   documentation: https://www.mumble.info/documentation/
   repository: https://github.com/mumble-voip/mumble
 

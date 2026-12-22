@@ -24,6 +24,7 @@ mumble_cmake_args=(
 )
 
 if [[ "$(uname)" == "Linux" ]]; then
+    mumble_cmake_args+=(-DCMAKE_INSTALL_SYSCONFDIR:PATH=etc)
     export CXXFLAGS="${CXXFLAGS:-} -Wno-error=cpp -Wno-cpp -Wno-deprecated-declarations -Wno-error=unused-parameter -Wno-error=conversion -I${PREFIX}/include/tracy"
     export CFLAGS="${CFLAGS:-} -Wno-error=cpp -Wno-cpp -std=c11 -Wno-error=unused-parameter -Wno-error=conversion -I${PREFIX}/include/tracy"
 elif [[ "$(uname)" == "Darwin" ]]; then

@@ -165,7 +165,7 @@ endif()
 find_package(OpenSSL QUIET)
 
 # Qt
-find_package(Qt5 QUIET COMPONENTS Core)
+find_package(Qt6 QUIET COMPONENTS Core)
 
 # Poco
 find_package(Poco QUIET COMPONENTS Foundation Net)
@@ -198,7 +198,7 @@ message(STATUS "  utf8cpp: ${utf8cpp_FOUND}")
 message(STATUS "  Boost: ${Boost_FOUND}")
 message(STATUS "  Protobuf: ${Protobuf_FOUND}")
 message(STATUS "  OpenSSL: ${OpenSSL_FOUND}")
-message(STATUS "  Qt5: ${Qt5_FOUND}")
+message(STATUS "  Qt6: ${Qt6_FOUND}")
 message(STATUS "  Poco: ${Poco_FOUND}")
 message(STATUS "  Tracy: ${Tracy_FOUND}")
 
@@ -212,7 +212,7 @@ message(STATUS "========================================")
 
 # Validate critical dependencies only when running in actual build context
 if(CMAKE_SOURCE_DIR)
-    set(CRITICAL_DEPS "Boost;Protobuf;OpenSSL;Qt5;Poco")
+    set(CRITICAL_DEPS "Boost;Protobuf;OpenSSL;Qt6;Poco")
     foreach(DEP ${CRITICAL_DEPS})
         if(NOT ${DEP}_FOUND)
             message(WARNING "Critical dependency ${DEP} not found - this may cause build failures")

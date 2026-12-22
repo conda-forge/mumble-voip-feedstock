@@ -36,7 +36,7 @@ cmake %CMAKE_ARGS% -B build ^
     "-DCMAKE_CXX_FLAGS_RELEASE=/MD /O2 /DNDEBUG" ^
     "-DCMAKE_C_FLAGS_RELEASE=/MD /O2 /DNDEBUG" ^
     "-DCMAKE_EXE_LINKER_FLAGS=/DEFAULTLIB:ws2_32.lib /DEFAULTLIB:crypt32.lib" ^
-    "-DQt5_DIR=%LIBRARY_PREFIX%\lib\cmake\Qt5" ^
+    "-DQt6_DIR=%LIBRARY_PREFIX%\lib\cmake\Qt6" ^
     "-DOpus_ROOT=%LIBRARY_PREFIX%" ^
     "-DSndFile_ROOT=%LIBRARY_PREFIX%" ^
     "-DSpeexDSP_ROOT=%LIBRARY_PREFIX%" ^

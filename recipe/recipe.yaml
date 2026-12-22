@@ -157,12 +157,14 @@ outputs:
       host:
         - qt6-main >=6.2,<7
         - openssl >=3,<4
+        - zlib >=1.2.11
+        - libsqlite
+        - mysql-devel
+        - libpq
         - tracy-profiler-client >=0.13.1
         - ms-gsl >=4.2.0
         - libprotobuf >=3.21,<5
-        - if: win
-          then: libboost-devel >=1.70,<2
-          else: libboost-headers >=1.70,<2
+        - libboost-devel >=1.70,<2
         - if: linux
           then: libcap >=2.25,<3
 

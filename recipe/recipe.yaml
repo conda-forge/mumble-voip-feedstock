@@ -120,6 +120,13 @@ outputs:
             then:
               - libboost
               - libzlib
+          - if: linux
+            then:
+              - libabseil
+              - libgl
+              - libzlib
+              - xorg-libxext
+              - tracy-profiler-client
 
     tests:
       - package_contents:
@@ -178,7 +185,7 @@ outputs:
 
       ignore_run_exports:
         by_name:
-          - if: win
+          - if: win or linux
             then:
               - libboost
               - libzlib

@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.5.939"
+  version: "1.6.870"
   # Number of processors to use during build
   nprocs: ${{ [2, env.get('CPU_COUNT', default="8") | int] | max }}
 
@@ -11,7 +11,7 @@ recipe:
 
 source:
   - url: https://github.com/mumble-voip/mumble/releases/download/v${{ version }}/mumble-${{ version }}.tar.gz
-    sha256: da181098ab062a44ab7f2b65ab2b65926898ebca5d8c665ca2ce50d38cd11414
+    sha256: cd4726e36538d09b2fa4f7445cbe0be5cb1fcf642c2ea31ae6a6ed04d60e2513
     target_directory: src/mumble
     patches:
       - patches/0003-fix-updateentry-struct-initialization.patch

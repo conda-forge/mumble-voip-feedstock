@@ -1,6 +1,6 @@
 --- a/src/mumble/CMakeLists.txt
 +++ b/src/mumble/CMakeLists.txt
-@@ -717,6 +717,7 @@
+@@ -735,6 +735,7 @@
  endif()
  
  if(bundled-speex)
@@ -10,7 +10,7 @@
  	# Disable all warnings that the speexdsp code may emit
 --- a/src/mumble/os_win.cpp
 +++ b/src/mumble/os_win.cpp
-@@ -39,7 +39,9 @@
+@@ -38,7 +38,9 @@
  
  extern "C" {
  void __cpuid(int a[4], int b);
@@ -20,7 +20,7 @@
  };
  
  #define DUMP_BUFFER_SIZE 1024
-@@ -253,7 +255,10 @@
+@@ -217,7 +219,10 @@
  
  	SetHeapOptions();
  	enableCrashOnCrashes();
@@ -29,5 +29,5 @@
  	mumble_speex_init();
 +#endif
  
- 	// Make a copy of the global LogEmitter, such that
- 	// os_win.cpp doesn't have to consider the deletion
+ #ifdef QT_NO_DEBUG
+ 	QString hash;

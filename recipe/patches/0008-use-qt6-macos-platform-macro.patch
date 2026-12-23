@@ -1,0 +1,341 @@
+Subject: Use the Qt 6 macOS platform macro
+
+--- a/scripts/generate_license_header.py
++++ b/scripts/generate_license_header.py
+@@ -30,3 +30,3 @@
+     ["licenseFLAC", "3rdPartyLicenses/libflac_license.txt", "libFLAC", "http://flac.sourceforge.net/"],
+-    ["licenseMachOverride", "3rdPartyLicenses/mach_override_license.txt", "mach_override", "https://github.com/rentzsch/mach_star", "Q_OS_MAC"],
++    ["licenseMachOverride", "3rdPartyLicenses/mach_override_license.txt", "mach_override", "https://github.com/rentzsch/mach_star", "Q_OS_MACOS"],
+     ["licenseMinHook", "3rdparty/minhook/LICENSE.txt", "MinHook", "https://github.com/TsudaKageyu/minhook", "Q_OS_WIN64"],
+--- a/src/mumble/ConnectDialog.cpp
++++ b/src/mumble/ConnectDialog.cpp
+@@ -966,3 +966,3 @@
+ 	setupUi(this);
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	setWindowModality(Qt::WindowModal);
+--- a/src/mumble/CrashReporter.cpp
++++ b/src/mumble/CrashReporter.cpp
+@@ -127,3 +127,3 @@
+ 
+-#elif defined(Q_OS_MAC)
++#elif defined(Q_OS_MACOS)
+ 	/*
+--- a/src/mumble/Database.cpp
++++ b/src/mumble/Database.cpp
+@@ -48,3 +48,3 @@
+ 	datapaths << QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+-#if defined(Q_OS_UNIX) && !defined(Q_OS_MAC)
++#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+ 	datapaths << QDir::homePath() + QLatin1String("/.config/Mumble");
+--- a/src/mumble/G15LCDEngine_helper.cpp
++++ b/src/mumble/G15LCDEngine_helper.cpp
+@@ -22,3 +22,3 @@
+ 							 .arg(MumbleApplication::instance()->applicationVersionRootPath());
+-#elif defined(Q_OS_MAC)
++#elif defined(Q_OS_MACOS)
+ 	qsHelperExecutable = QString::fromLatin1("\"%1/mumble-g15-helper\"")
+--- a/src/mumble/Global.cpp
++++ b/src/mumble/Global.cpp
+@@ -34,3 +34,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	oldPaths << QDir::homePath() + "/Library/Preferences/Mumble";
+@@ -40,3 +40,3 @@
+ // transition we must first move the users data to the new directory.
+-#if defined(Q_OS_UNIX) && !defined(Q_OS_MAC)
++#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+ 	oldPaths << QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/data/Mumble";
+--- a/src/mumble/GlobalShortcut.cpp
++++ b/src/mumble/GlobalShortcut.cpp
+@@ -25,3 +25,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ #	include <ApplicationServices/ApplicationServices.h>
+@@ -54,3 +54,3 @@
+ 	m_comboBox->setItemData(idx, -1);
+-#ifndef Q_OS_MAC
++#ifndef Q_OS_MACOS
+ 	m_comboBox->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+@@ -642,3 +642,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	// Help Mac users enable accessibility access for Mumble...
+@@ -667,3 +667,3 @@
+ bool GlobalShortcutConfig::eventFilter(QObject * /*object*/, QEvent *e) {
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	if (e->type() == QEvent::WindowActivate) {
+@@ -680,3 +680,3 @@
+ bool GlobalShortcutConfig::showWarning() const {
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ #	if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090
+@@ -887,3 +887,3 @@
+ 	}
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	if (!Global::get().s.bSuppressMacEventTapWarning) {
+--- a/src/mumble/JackAudio.cpp
++++ b/src/mumble/JackAudio.cpp
+@@ -200,3 +200,3 @@
+ 	alternatives << QLatin1String("libjack32.dll");
+-#elif defined(Q_OS_MAC)
++#elif defined(Q_OS_MACOS)
+ 	alternatives << QLatin1String("libjack.dylib");
+--- a/src/mumble/LCD.cpp
++++ b/src/mumble/LCD.cpp
+@@ -159,3 +159,3 @@
+ LCD::LCD() : QObject() {
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	qfNormal.setStyleStrategy(QFont::NoAntialias);
+--- a/src/mumble/LookConfig.cpp
++++ b/src/mumble/LookConfig.cpp
+@@ -38,3 +38,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	// Qt can not hide the window via the native macOS hide function. This should be re-evaluated with new Qt versions.
+--- a/src/mumble/MainWindow.cpp
++++ b/src/mumble/MainWindow.cpp
+@@ -66,3 +66,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ #	include "AppNap.h"
+@@ -119,3 +119,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	if (QFile::exists(QLatin1String("skin:mumble.icns")))
+@@ -466,3 +466,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	QMenu *qmWindow = new QMenu(tr("&Window"), this);
+@@ -551,3 +551,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	// Workaround for QTBUG-3116 -- using a unified toolbar on Mac OS X
+@@ -588,3 +588,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	setWindowOpacity(1.0f);
+@@ -1787,3 +1787,3 @@
+ 
+-#ifndef Q_OS_MAC
++#ifndef Q_OS_MACOS
+ 	if (Global::get().s.bMinimalView) {
+@@ -2321,3 +2321,3 @@
+ 
+-#ifndef Q_OS_MAC
++#ifndef Q_OS_MACOS
+ 	if (Global::get().s.bMinimalView) {
+@@ -3508,3 +3508,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	// Suppress AppNap while we're connected to a server.
+@@ -3576,3 +3576,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	// Remove App Nap suppression now that we're disconnected.
+@@ -3891,3 +3891,3 @@
+ 	if (!handleSpecialContextMenu(url, QCursor::pos(), true)) {
+-#if defined(Q_OS_MAC) && defined(USE_OVERLAY)
++#if defined(Q_OS_MACOS) && defined(USE_OVERLAY)
+ 		// Clicking a link can cause the user's default browser to pop up while
+--- a/src/mumble/Overlay.cpp
++++ b/src/mumble/Overlay.cpp
+@@ -33,3 +33,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ #	include <ApplicationServices/ApplicationServices.h>
+@@ -39,3 +39,3 @@
+ QString OverlayAppInfo::applicationIdentifierForPath(const QString &path) {
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	QString qsIdentifier;
+@@ -79,3 +79,3 @@
+ 	QIcon qiAppIcon;
+-#if defined(Q_OS_MAC)
++#if defined(Q_OS_MACOS)
+ 	CFStringRef id  = identifier.toCFString();
+@@ -323,3 +323,3 @@
+ 					continue;
+-#elif defined(Q_OS_MAC)
++#elif defined(Q_OS_MACOS)
+ 				if (static_cast< quint64 >(getForegroundProcessId()) != oc->uiPid)
+--- a/src/mumble/Overlay.h
++++ b/src/mumble/Overlay.h
+@@ -21,3 +21,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ // The function is defined in Overlay_macx.mm because it uses Apple's Objective-C API.
+--- a/src/mumble/OverlayClient.cpp
++++ b/src/mumble/OverlayClient.cpp
+@@ -130,3 +130,3 @@
+ 
+-#if !defined(Q_OS_MAC) || (defined(Q_OS_MAC) && defined(USE_MAC_UNIVERSAL))
++#if !defined(Q_OS_MACOS) || (defined(Q_OS_MACOS) && defined(USE_MAC_UNIVERSAL))
+ void OverlayClient::updateMouse() {
+@@ -249,3 +249,3 @@
+ 	qgs.setFocus();
+-#ifndef Q_OS_MAC
++#ifndef Q_OS_MACOS
+ 	Global::get().mw->qteChat->activateWindow();
+@@ -260,3 +260,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	qApp->setAttribute(Qt::AA_DontUseNativeMenuBar);
+@@ -315,3 +315,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	qApp->setAttribute(Qt::AA_DontUseNativeMenuBar, false);
+--- a/src/mumble/OverlayClient.h
++++ b/src/mumble/OverlayClient.h
+@@ -53,3 +53,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	QMap< Qt::CursorShape, QPixmap > qmCursors;
+--- a/src/mumble/OverlayConfig.cpp
++++ b/src/mumble/OverlayConfig.cpp
+@@ -596,3 +596,3 @@
+ 	QString file = QFileDialog::getOpenFileName(this, tr("Choose executable"), QString(), QLatin1String("*.exe"));
+-#elif defined(Q_OS_MAC)
++#elif defined(Q_OS_MACOS)
+ 	QString file = QFileDialog::getOpenFileName(this, tr("Choose application"), QString(), QLatin1String("*.app"));
+@@ -656,3 +656,3 @@
+ 	QString file = QFileDialog::getOpenFileName(this, tr("Choose executable"), QString(), QLatin1String("*.exe"));
+-#elif defined(Q_OS_MAC)
++#elif defined(Q_OS_MACOS)
+ 	QString file = QFileDialog::getOpenFileName(this, tr("Choose application"), QString(), QLatin1String("*.app"));
+@@ -732,3 +732,3 @@
+ 	QString file = QFileDialog::getOpenFileName(this, tr("Choose executable"), QString(), QLatin1String("*.exe"));
+-#elif defined(Q_OS_MAC)
++#elif defined(Q_OS_MACOS)
+ 	QString file = QFileDialog::getOpenFileName(this, tr("Choose application"), QString(), QLatin1String("*.app"));
+--- a/src/mumble/OverlayUserGroup.cpp
++++ b/src/mumble/OverlayUserGroup.cpp
+@@ -66,3 +66,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	bool embed = Global::get().ocIntercept;
+--- a/src/mumble/PAAudio.cpp
++++ b/src/mumble/PAAudio.cpp
+@@ -125,3 +125,3 @@
+ 	alternatives << QLatin1String("portaudio_x86.dll");
+-#elif defined(Q_OS_MAC)
++#elif defined(Q_OS_MACOS)
+ 	alternatives << QLatin1String("libportaudio.dylib");
+--- a/src/mumble/PluginManager.cpp
++++ b/src/mumble/PluginManager.cpp
+@@ -61,3 +61,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	// Path to plugins inside AppBundle
+--- a/src/mumble/ThemeInfo.cpp
++++ b/src/mumble/ThemeInfo.cpp
+@@ -19,3 +19,3 @@
+ 	return qssFiles.value(QLatin1String("LINUX"), defaultQss);
+-#elif defined(Q_OS_MAC)
++#elif defined(Q_OS_MACOS)
+ 	return qssFiles.value(QLatin1String("MAC"), defaultQss);
+--- a/src/mumble/Themes.cpp
++++ b/src/mumble/Themes.cpp
+@@ -11,3 +11,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ #	include <QProcess>
+@@ -19,3 +19,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ // declared in ThemeSwitch_macx.mm
+@@ -110,3 +110,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	switch (Global::get().s.styleType) {
+@@ -171,3 +171,3 @@
+ 	return settings.value("AppsUseLightTheme", 1).toInt() == 0; // 0 means dark mode
+-#	elif defined(Q_OS_MAC)
++#	elif defined(Q_OS_MACOS)
+ 	QProcess process;
+--- a/src/mumble/VersionCheck.cpp
++++ b/src/mumble/VersionCheck.cpp
+@@ -42,3 +42,3 @@
+ #	endif
+-#elif defined(Q_OS_MAC)
++#elif defined(Q_OS_MACOS)
+ #	if defined(USE_MAC_UNIVERSAL)
+--- a/src/mumble/main.cpp
++++ b/src/mumble/main.cpp
+@@ -387,3 +387,3 @@
+ #else
+-#	ifndef Q_OS_MAC
++#	ifndef Q_OS_MACOS
+ 	EnvUtils::setenv(QLatin1String("AVAHI_COMPAT_NOWARN"), QLatin1String("1"));
+@@ -491,3 +491,3 @@
+ 	if (options.startHiddenInTray) {
+-#ifndef Q_OS_MAC
++#ifndef Q_OS_MACOS
+ 		qInfo("Starting hidden in system tray");
+@@ -675,3 +675,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	if (os_lang) {
+@@ -875,3 +875,3 @@
+ 		qApp->postEvent(Global::get().mw, oue);
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 	} else if (!a.quLaunchURL.isEmpty()) {
+--- a/src/mumble/widgets/TrayIcon.cpp
++++ b/src/mumble/widgets/TrayIcon.cpp
+@@ -105,3 +105,3 @@
+ 		case QSystemTrayIcon::Trigger:
+-#ifndef Q_OS_MAC
++#ifndef Q_OS_MACOS
+ 			// macOS is special as it both shows the context menu AND triggers the action.
+@@ -167,3 +167,3 @@
+ 
+-#ifndef Q_OS_MAC
++#ifndef Q_OS_MACOS
+ 	Global::get().mw->hide();
+--- a/src/murmur/Meta.cpp
++++ b/src/murmur/Meta.cpp
+@@ -189,3 +189,3 @@
+ 
+-#if defined(Q_OS_MAC)
++#if defined(Q_OS_MACOS)
+ 		/* Old Mac data path. */
+--- a/src/murmur/Server.cpp
++++ b/src/murmur/Server.cpp
+@@ -1422,3 +1422,3 @@
+ 
+-#ifdef Q_OS_MAC
++#ifdef Q_OS_MACOS
+ 		// One unexpected behavior of Qt's SSL backend is: it will add the key pair
+--- a/src/murmur/main.cpp
++++ b/src/murmur/main.cpp
+@@ -358,3 +358,3 @@
+ #else
+-#	ifndef Q_OS_MAC
++#	ifndef Q_OS_MACOS
+ 		EnvUtils::setenv(QLatin1String("AVAHI_COMPAT_NOWARN"), QLatin1String("1"));
